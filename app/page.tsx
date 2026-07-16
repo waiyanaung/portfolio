@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getAllPosts } from "../lib/posts";
+import { getAllPosts } from "./lib/posts";
 
 const skills = [
   { cat: "Backend", items: ["Python", "FastAPI", "Django", "Node.js", "C# .NET"] },
