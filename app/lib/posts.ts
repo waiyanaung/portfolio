@@ -15,32 +15,49 @@ export interface Post {
 }
 
 export function getAllPosts(): Post[] {
+  if (!fs.existsSync(postsDir)) return [];
+
   const files = fs.readdirSync(postsDir);
+
   return files
     .filter(f => f.endsWith(".md"))
     .map(f => {
-      const slug = f.replace(".md", "");
+      const slug = f.replace(/\.md$/, "");
       const raw = fs.readFileSync(path.join(postsDir, f), "utf8");
-      const { data, excerpt } = matter(raw, { excerpt: true });
+      const { data, content } = matter(raw);
+      const firstParagraph = content
+        .split("\n")
+        .filter(line => line.trim() && !line.startsWith("#"))
+        .slice(0, 2)
+        .join(" ");
+
       return {
         slug,
-        title: data.title,
-        date: data.date,
-        excerpt: excerpt || "",
+        title: data.title || slug,
+        date: data.date || "",
+        excerpt: data.excerpt || firstParagraph || "",
         content: "",
       };
     })
+    .filter(p => p.slug && p.slug.trim() !== "")
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
 export async function getPostBySlug(slug: string): Promise<Post> {
-  const raw = fs.readFileSync(path.join(postsDir, `${slug}.md`), "utf8");
+  if (!slug || slug === "undefined") {
+    throw new Error(`Invalid slug: ${slug}`);
+  }
+  const filePath = path.join(postsDir, `${slug}.md`);
+  if (!fs.existsSync(filePath)) {
+    throw new Error(`Post not found: ${slug}`);
+  }
+  const raw = fs.readFileSync(filePath, "utf8");
   const { data, content } = matter(raw);
   const processed = await remark().use(html).process(content);
   return {
     slug,
-    title: data.title,
-    date: data.date,
+    title: data.title || slug,
+    date: data.date || "",
     excerpt: data.excerpt || "",
     content: processed.toString(),
   };
