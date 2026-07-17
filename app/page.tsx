@@ -137,7 +137,7 @@ export default async function Home() {
           <h2 className="text-3xl font-bold text-white mb-4">Get In Touch</h2>
           <p className="text-gray-400 mb-8">Open to new opportunities in Singapore and Bangkok.</p>
           <div className="flex justify-center gap-6">
-            <a href="mailto:william@rma.com" className="text-gray-400 hover:text-white transition">william@rma.com</a>
+            <a href="mailto:waiyan.office@gmail.com" className="text-gray-400 hover:text-white transition">waiyan.office@gmail.com</a>
             <a href="https://github.com/waiyanaung" target="_blank" className="text-gray-400 hover:text-white transition">GitHub</a>
             <a href="https://linkedin.com/in/waiyan-aung-0234b671" target="_blank" className="text-gray-400 hover:text-white transition">LinkedIn</a>
           </div>
