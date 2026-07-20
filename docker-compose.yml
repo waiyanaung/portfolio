@@ -1,0 +1,9 @@
+version: "3.9"
+services:
+  portfolio:
+    image: waiyanaung/portfolio:latest
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production

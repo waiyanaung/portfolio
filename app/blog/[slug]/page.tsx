@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getAllPosts, getPostBySlug } from "../../lib/posts";
+import { getAllPosts, getPostBySlug } from "@/lib/posts";
 import { notFound } from "next/navigation";
 
 export async function generateStaticParams() {

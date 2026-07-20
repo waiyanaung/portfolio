@@ -16,9 +16,7 @@ export interface Post {
 
 export function getAllPosts(): Post[] {
   if (!fs.existsSync(postsDir)) return [];
-
   const files = fs.readdirSync(postsDir);
-
   return files
     .filter(f => f.endsWith(".md"))
     .map(f => {
@@ -30,7 +28,6 @@ export function getAllPosts(): Post[] {
         .filter(line => line.trim() && !line.startsWith("#"))
         .slice(0, 2)
         .join(" ");
-
       return {
         slug,
         title: data.title || slug,
